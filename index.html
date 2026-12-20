@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>山羊青旅 G.O.A.T</title>
+  <meta name="description" content="山羊青旅 G.O.A.T 官方網站（展示版）">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="index.html" aria-label="山羊青旅 G.O.A.T 首頁">
+      <span class="logo-part logo-zh"></span>
+      <span class="logo-part logo-en"><span></span></span>
+    </a>
+  </header>
+
+  <div class="layout">
+
+  <aside class="side">
+    <nav class="nav" aria-label="主選單">
+      <a href="about.html">關於我們</a>
+      <a href="notice.html">訂房須知</a>
+      <a href="rooms.html">房型</a>
+      <a href="access.html">交通</a>
+      <a href="booking.html">訂房諮詢</a>
+      <a href="reserved.html">保留</a>
+    </nav>
+  </aside>
+
+  <main>
+
+    <!-- 首屏 -->
+    <section class="hero panel">
+      <p class="hero-vertical" aria-hidden="true">山靜日長　歲月安然</p>
+      <div class="hero-body">
+        <p class="eyebrow">A QUIET STAY</p>
+        <h1>在安靜的地方，<br>慢慢住一晚。<span class="todo">（待修正）</span></h1>
+        <p class="lead">遠離喧囂的小民宿。沒有多餘的裝飾，只留下光線、風，和一張好睡的床。<span class="todo">（待修正）</span></p>
+        <a class="btn" href="booking.html">訂房諮詢</a>
+      </div>
+      <dl class="hero-meta">
+        <div><dt>入住</dt><dd>15:00<span class="todo">（待修正）</span></dd></div>
+        <div><dt>退房</dt><dd>11:00<span class="todo">（待修正）</span></dd></div>
+        <div><dt>房數</dt><dd>3 間<span class="todo">（待修正）</span></dd></div>
+      </dl>
+    </section>
+
+  </main>
+
+  </div>
+
+  <footer class="panel site-footer">
+    <div class="brand">
+      <span class="brand-en">山羊青旅</span>
+      <span class="brand-zh">G.O.A.T</span>
+    </div>
+    <p>© 2026 山羊青旅 G.O.A.T. 展示版本，內容與價格皆為範例。</p>
+  </footer>
+
+  <!-- 浮動聯絡視窗：LINE 連結取自 images/line/line.png 的 QR Code -->
+  <aside class="float-contact" aria-label="快速聯絡">
+    <button type="button" class="float-line" aria-label="顯示 LINE QR Code" aria-haspopup="dialog">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <rect width="48" height="48" rx="11" fill="#06c755"/>
+        <ellipse cx="24" cy="22" rx="17.5" ry="14" fill="#fff"/>
+        <path d="M18 33.5l-1 7.5 9.5-6.5z" fill="#fff"/>
+        <text x="24" y="26.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="11.5" fill="#06c755">LINE</text>
+      </svg>
+    </button>
+    <a href="tel:+886980541227" aria-label="撥打電話 0980-541-227" title="0980-541-227">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/>
+      </svg>
+    </a>
+  </aside>
+
+  <dialog class="line-modal" id="line-modal" aria-label="LINE QR Code">
+    <img src="images/line/line.png" alt="LINE QR Code" width="260" height="260">
+    <p>掃描加入 LINE</p>
+  </dialog>
+  <script src="site.js"></script>
+
+</body>
+</html>

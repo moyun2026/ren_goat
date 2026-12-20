@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>訂房諮詢｜山羊青旅 G.O.A.T</title>
+  <meta name="description" content="山羊青旅 G.O.A.T 官方網站（展示版）">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="index.html" aria-label="山羊青旅 G.O.A.T 首頁">
+      <span class="logo-part logo-zh"></span>
+      <span class="logo-part logo-en"><span></span></span>
+    </a>
+  </header>
+
+  <div class="layout">
+
+  <aside class="side">
+    <nav class="nav" aria-label="主選單">
+      <a href="about.html">關於我們</a>
+      <a href="notice.html">訂房須知</a>
+      <a href="rooms.html">房型</a>
+      <a href="access.html">交通</a>
+      <a href="booking.html" aria-current="page">訂房諮詢</a>
+      <a href="reserved.html">保留</a>
+    </nav>
+  </aside>
+
+  <main>
+
+    <!-- 訂房諮詢 -->
+    <section class="section fill">
+      <div class="section-head">
+        <span class="num">05</span>
+        <h2>訂房諮詢</h2>
+      </div>
+      <div class="booking-grid">
+        <form id="booking" class="panel booking" novalidate>
+          <h3>填寫資料</h3>
+          <div class="field-row">
+            <label>入住日期
+              <input type="date" name="checkin" required>
+            </label>
+            <label>退房日期
+              <input type="date" name="checkout" required>
+            </label>
+          </div>
+          <div class="field-row">
+            <label>房型
+              <select name="room">
+                <option>晨光　雙人房（待修正）</option>
+                <option>靜山　雙人房（待修正）</option>
+                <option>團圓　四人房（待修正）</option>
+              </select>
+            </label>
+            <label>人數
+              <select name="guests">
+                <option>1 人</option>
+                <option selected>2 人</option>
+                <option>3 人</option>
+                <option>4 人</option>
+              </select>
+            </label>
+          </div>
+          <div class="field-row">
+            <label>姓名
+              <input type="text" name="name" placeholder="王小明" autocomplete="name" required>
+            </label>
+            <label>聯絡電話
+              <input type="tel" name="phone" placeholder="0912 345 678" autocomplete="tel" required>
+            </label>
+          </div>
+          <label>備註／想詢問的內容<span class="optional">（選填）</span>
+            <textarea name="message" rows="2" placeholder="例如：預計抵達時間、是否需要停車位"></textarea>
+          </label>
+          <div class="form-actions">
+            <button class="btn" type="submit">前往 LINE 送出</button>
+            <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
+          </div>
+          <!-- 電腦版送出後顯示：手機會直接跳到 LINE，不會看到這一塊 -->
+          <div class="line-result" id="line-result" hidden>
+            <p>已為您整理好諮詢內容。請先複製文字，再用手機掃描 QR Code 開啟我們的 LINE，把文字貼上送出。用手機瀏覽本頁時，送出後會直接帶您到 LINE 對話框。</p>
+            <textarea id="line-text" rows="9" readonly aria-label="諮詢內容"></textarea>
+            <div class="form-actions">
+              <button class="btn" type="button" id="line-copy">複製文字</button>
+              <button class="btn" type="button" data-line-modal aria-haspopup="dialog">顯示 LINE QR Code</button>
+            </div>
+          </div>
+        </form>
+
+        <aside class="panel info booking-side">
+          <h3>直接聯絡</h3>
+          <dl>
+            <div><dt>電話</dt><dd><a href="tel:+886980541227">0980-541-227</a></dd></div>
+            <div><dt>LINE</dt><dd><button type="button" class="text-link" data-line-modal aria-haspopup="dialog">加入 LINE 好友</button></dd></div>
+          </dl>
+          <h3>諮詢流程</h3>
+          <ol class="steps">
+            <li>填寫左側表單，送出後會帶您到 LINE 對話框。<span class="todo">（待修正）</span></li>
+            <li>我們確認空房後回覆您。<span class="todo">（待修正）</span></li>
+            <li>支付訂金，完成訂房。<span class="todo">（待修正）</span></li>
+          </ol>
+          <p class="side-link"><a href="notice.html">查看訂房須知 →</a></p>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  </div>
+
+  <footer class="panel site-footer">
+    <div class="brand">
+      <span class="brand-en">山羊青旅</span>
+      <span class="brand-zh">G.O.A.T</span>
+    </div>
+    <p>© 2026 山羊青旅 G.O.A.T. 展示版本，內容與價格皆為範例。</p>
+  </footer>
+
+  <!-- 浮動聯絡視窗：LINE 連結取自 images/line/line.png 的 QR Code -->
+  <aside class="float-contact" aria-label="快速聯絡">
+    <button type="button" class="float-line" aria-label="顯示 LINE QR Code" aria-haspopup="dialog">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <rect width="48" height="48" rx="11" fill="#06c755"/>
+        <ellipse cx="24" cy="22" rx="17.5" ry="14" fill="#fff"/>
+        <path d="M18 33.5l-1 7.5 9.5-6.5z" fill="#fff"/>
+        <text x="24" y="26.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="11.5" fill="#06c755">LINE</text>
+      </svg>
+    </button>
+    <a href="tel:+886980541227" aria-label="撥打電話 0980-541-227" title="0980-541-227">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/>
+      </svg>
+    </a>
+  </aside>
+
+  <dialog class="line-modal" id="line-modal" aria-label="LINE QR Code">
+    <img src="images/line/line.png" alt="LINE QR Code" width="260" height="260">
+    <p>掃描加入 LINE</p>
+  </dialog>
+  <script src="site.js"></script>
+
+  <script>
+    // 訂房諮詢：把表單內容整理成文字，開啟 LINE 官方帳號對話框並預先填好
+    const LINE_OA_ID = '@719wssto';   // 取自 lin.ee/lfhvJAv
+
+    const form = document.getElementById('booking');
+    const note = document.getElementById('form-note');
+    const result = document.getElementById('line-result');
+    const lineText = document.getElementById('line-text');
+    const lineCopy = document.getElementById('line-copy');
+
+    // 入住日期不能選今天以前，退房日期最早是明天（以使用者當地日期為準）
+    const localDate = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    const today = new Date();
+    const tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+    form.checkin.min = localDate(today);
+    form.checkout.min = localDate(tomorrow);
+
+    // 填完入住日期後，退房日期預先帶入隔天（已選了更晚的退房日則保留）
+    form.checkin.addEventListener('change', () => {
+      if (!form.checkin.value) return;
+      const next = new Date(form.checkin.value + 'T00:00:00Z');
+      next.setUTCDate(next.getUTCDate() + 1);
+      const nextDay = next.toISOString().slice(0, 10);
+      form.checkout.min = nextDay;
+      if (!form.checkout.value || form.checkout.value <= form.checkin.value) {
+        form.checkout.value = nextDay;
+      }
+    });
+
+    function buildMessage() {
+      const date = (v) => v.replaceAll('-', '/');
+      const lines = [
+        '【訂房諮詢】',
+        '入住：' + date(form.checkin.value),
+        '退房：' + date(form.checkout.value),
+        '房型：' + form.room.value.replace('（待修正）', '').replace('\u3000', ' '),
+        '人數：' + form.guests.value,
+        '姓名：' + form.elements.name.value.trim(),
+        '電話：' + form.phone.value.trim(),
+      ];
+      const message = form.message.value.trim();
+      if (message) lines.push('備註：' + message);
+      return lines.join('\n');
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      result.hidden = true;
+      if (form.checkin.validity.rangeUnderflow) {
+        note.textContent = '入住日期不能早於今天。';
+        return;
+      }
+      if (!form.checkValidity()) {
+        note.textContent = '請完整填寫日期、姓名與電話。';
+        return;
+      }
+      if (form.checkout.value <= form.checkin.value) {
+        note.textContent = '退房日期需晚於入住日期。';
+        return;
+      }
+      const text = buildMessage();
+      const url = 'https://line.me/R/oaMessage/' + encodeURIComponent(LINE_OA_ID) + '/?' + encodeURIComponent(text);
+
+      // 手機：直接跳到 LINE App，文字已填在輸入框，使用者按送出即可
+      if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+        note.textContent = '正在開啟 LINE…';
+        window.location.href = url;
+        return;
+      }
+      // 電腦：LINE 的預填連結在電腦瀏覽器無效，改成顯示整理好的文字供複製
+      note.textContent = '';
+      lineText.value = text;
+      result.hidden = false;
+      result.scrollIntoView({ block: 'nearest' });
+    });
+
+    lineCopy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(lineText.value);
+      } catch {
+        lineText.select();
+        document.execCommand('copy');
+      }
+      lineCopy.textContent = '已複製';
+      setTimeout(() => { lineCopy.textContent = '複製文字'; }, 2000);
+    });
+  </script>
+</body>
+</html>

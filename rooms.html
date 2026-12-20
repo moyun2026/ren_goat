@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>房型介紹｜山羊青旅 G.O.A.T</title>
+  <meta name="description" content="山羊青旅 G.O.A.T 官方網站（展示版）">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="index.html" aria-label="山羊青旅 G.O.A.T 首頁">
+      <span class="logo-part logo-zh"></span>
+      <span class="logo-part logo-en"><span></span></span>
+    </a>
+  </header>
+
+  <div class="layout">
+
+  <aside class="side">
+    <nav class="nav" aria-label="主選單">
+      <a href="about.html">關於我們</a>
+      <a href="notice.html">訂房須知</a>
+      <a href="rooms.html" aria-current="page">房型</a>
+      <a href="access.html">交通</a>
+      <a href="booking.html">訂房諮詢</a>
+      <a href="reserved.html">保留</a>
+    </nav>
+  </aside>
+
+  <main>
+
+    <!-- 房型 -->
+    <section class="section">
+      <div class="section-head">
+        <span class="num">03</span>
+        <h2>房型介紹</h2>
+      </div>
+      <div class="rooms">
+        <article class="panel room">
+          <div class="room-photo" role="img" aria-label="房間照片預留位置"><span>照片</span></div>
+          <div class="room-body">
+            <h3>晨光　雙人房<span class="todo">（待修正）</span></h3>
+            <p>東向大窗，早晨的陽光會落在床尾。一張雙人床、獨立衛浴。<span class="todo">（待修正）</span></p>
+            <div class="room-foot">
+              <span>2 人<span class="todo">（待修正）</span></span>
+              <span class="price">NT$ 3,200 <small>起／晚</small><span class="todo">（待修正）</span></span>
+            </div>
+          </div>
+        </article>
+        <article class="panel room">
+          <div class="room-photo" role="img" aria-label="房間照片預留位置"><span>照片</span></div>
+          <div class="room-body">
+            <h3>靜山　雙人房<span class="todo">（待修正）</span></h3>
+            <p>面向後山的角落房，附小陽台與浴缸，最安靜的一間。<span class="todo">（待修正）</span></p>
+            <div class="room-foot">
+              <span>2 人<span class="todo">（待修正）</span></span>
+              <span class="price">NT$ 3,800 <small>起／晚</small><span class="todo">（待修正）</span></span>
+            </div>
+          </div>
+        </article>
+        <article class="panel room">
+          <div class="room-photo" role="img" aria-label="房間照片預留位置"><span>照片</span></div>
+          <div class="room-body">
+            <h3>團圓　四人房<span class="todo">（待修正）</span></h3>
+            <p>兩張雙人床與和室空間，適合家庭或三五好友同住。<span class="todo">（待修正）</span></p>
+            <div class="room-foot">
+              <span>4 人<span class="todo">（待修正）</span></span>
+              <span class="price">NT$ 5,200 <small>起／晚</small><span class="todo">（待修正）</span></span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  </div>
+
+  <footer class="panel site-footer">
+    <div class="brand">
+      <span class="brand-en">山羊青旅</span>
+      <span class="brand-zh">G.O.A.T</span>
+    </div>
+    <p>© 2026 山羊青旅 G.O.A.T. 展示版本，內容與價格皆為範例。</p>
+  </footer>
+
+  <!-- 浮動聯絡視窗：LINE 連結取自 images/line/line.png 的 QR Code -->
+  <aside class="float-contact" aria-label="快速聯絡">
+    <button type="button" class="float-line" aria-label="顯示 LINE QR Code" aria-haspopup="dialog">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <rect width="48" height="48" rx="11" fill="#06c755"/>
+        <ellipse cx="24" cy="22" rx="17.5" ry="14" fill="#fff"/>
+        <path d="M18 33.5l-1 7.5 9.5-6.5z" fill="#fff"/>
+        <text x="24" y="26.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="11.5" fill="#06c755">LINE</text>
+      </svg>
+    </button>
+    <a href="tel:+886980541227" aria-label="撥打電話 0980-541-227" title="0980-541-227">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/>
+      </svg>
+    </a>
+  </aside>
+
+  <dialog class="line-modal" id="line-modal" aria-label="LINE QR Code">
+    <img src="images/line/line.png" alt="LINE QR Code" width="260" height="260">
+    <p>掃描加入 LINE</p>
+  </dialog>
+  <script src="site.js"></script>
+
+</body>
+</html>
