@@ -1,0 +1,23 @@
+[Unit]
+Description=山羊青旅訂房後端（FastAPI / uvicorn）
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=goat
+Group=goat
+WorkingDirectory=/opt/ren_goat/backend
+EnvironmentFile=/etc/ren_goat/backend.env
+# 只開一個行程：登入鎖定與寄信鎖都在行程內。
+ExecStart=/opt/ren_goat/venv/bin/uvicorn app.main:create_app --factory --host 127.0.0.1 --port 8100 --proxy-headers --forwarded-allow-ips 127.0.0.1 --no-access-log
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/ren_goat
+MemoryMax=300M
+
+[Install]
+WantedBy=multi-user.target

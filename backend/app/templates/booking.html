@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% block title %}{{ b.guest_name }} 的訂房資訊{% endblock %}
+{% block content %}
+
+{% if b.status == 'confirmed' %}
+<section class="panel card status ok">
+  <p class="status-tag">訂房成功</p>
+  <h1>已收到您的訂金，訂房成功</h1>
+  <p>確認信已寄到 {{ b.guest_email }}。若沒收到，請檢查垃圾信件匣或與我們聯絡。</p>
+</section>
+{% elif b.status == 'reported' %}
+<section class="panel card status">
+  <p class="status-tag">等待對帳</p>
+  <h1>已收到您的付款回報</h1>
+  <p>我們核對款項後會寄出訂房確認信到 {{ b.guest_email }}，房間已先為您保留。</p>
+</section>
+{% elif b.status == 'closed' %}
+<section class="panel card status warn">
+  <p class="status-tag">無法付款</p>
+  <h1>很抱歉，這個日期的房間已被其他旅客下訂</h1>
+  <p>此連結已關閉付款，請不要再匯款。如需詢問其他日期或房型，歡迎透過 LINE 官方帳號 {{ s.contact_line }} 與我們聯絡。</p>
+</section>
+{% elif b.status == 'expired' %}
+<section class="panel card status warn">
+  <p class="status-tag">連結已過期</p>
+  <h1>這條訂房連結已超過有效期限</h1>
+  <p>請不要再匯款。若仍想訂房，請透過 LINE 官方帳號 {{ s.contact_line }} 與我們聯絡，我們會為您重新確認房況。</p>
+</section>
+{% elif b.status == 'cancelled' %}
+<section class="panel card status warn">
+  <p class="status-tag">已取消</p>
+  <h1>這筆訂房已取消</h1>
+  <p>如有疑問，請透過 LINE 官方帳號 {{ s.contact_line }} 與我們聯絡。</p>
+</section>
+{% else %}
+<section class="panel card status">
+  <p class="status-tag">尚未完成</p>
+  <h1>{{ b.guest_name }} 您好，這是您的專屬訂房資訊</h1>
+  <p class="remind">目前<strong>尚未為您保留房間</strong>。完成訂金付款並在本頁送出回報後，房間才會確定保留；同一日期若有其他旅客先完成，本連結將會關閉。</p>
+  <p class="deadline">連結有效期限：{{ b.expires_at | datetime_tw }}（台灣時間）</p>
+</section>
+{% endif %}
+
+{% if error %}
+<p class="error" role="alert">{{ error }}</p>
+{% endif %}
+
+<section class="panel card">
+  <h2>訂房內容</h2>
+  <dl class="info">
+    <div><dt>訂單編號</dt><dd>{{ b.code }}</dd></div>
+    <div><dt>訂房人</dt><dd>{{ b.guest_name }}</dd></div>
+    <div><dt>入住</dt><dd>{{ b.check_in | date_zh }}</dd></div>
+    <div><dt>退房</dt><dd>{{ b.check_out | date_zh }}（{{ b.nights }} 晚）</dd></div>
+    <div><dt>房型</dt><dd>{{ b.room_type_name }} × {{ b.room_count }}</dd></div>
+    <div><dt>人數</dt><dd>{{ b.guest_count }} 人</dd></div>
+    <div><dt>總金額</dt><dd>{{ b.total_amount | money }}</dd></div>
+    <div class="strong"><dt>訂金</dt><dd>{{ b.deposit_amount | money }}</dd></div>
+    <div><dt>入住時付餘款</dt><dd>{{ b.balance_amount | money }}</dd></div>
+    {% if b.free_cancel_until %}
+    <div><dt>免費取消期限</dt><dd>{{ b.free_cancel_until | datetime_tw }} 前</dd></div>
+    {% endif %}
+    {% if b.guest_note %}
+    <div><dt>備註</dt><dd>{{ b.guest_note }}</dd></div>
+    {% endif %}
+  </dl>
+</section>
+
+{% if b.status == 'pending' and b.agreed_at %}
+<section class="panel card">
+  <h2>支付訂金 {{ b.deposit_amount | money }}</h2>
+  {% if b.payment_method == 'bank_transfer' %}
+  <p>請匯款至以下帳戶，完成後在下方輸入您匯出帳號的後五碼。</p>
+  <dl class="info">
+    <div><dt>銀行</dt><dd>{{ s.bank_name }}{% if s.bank_branch %}　{{ s.bank_branch }}{% endif %}</dd></div>
+    <div><dt>帳號</dt><dd class="mono">{{ s.bank_account }}</dd></div>
+    <div><dt>戶名</dt><dd>{{ s.bank_holder }}</dd></div>
+    <div class="strong"><dt>金額</dt><dd>{{ b.deposit_amount | money }}</dd></div>
+  </dl>
+  <form method="post" action="/b/{{ token }}/report" class="form">
+    <label>匯款帳號後五碼
+      <input name="bank_last5" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required autocomplete="off" placeholder="例如 12345">
+    </label>
+    <button class="btn" type="submit">我已完成匯款，送出回報</button>
+  </form>
+  {% else %}
+  <p>請用 LINE Pay 掃描下方收款碼，支付 <strong>{{ b.deposit_amount | money }}</strong>，完成後填寫付款人名稱與付款時間。</p>
+  <img class="qr" src="{{ s.linepay_qr_url }}" alt="LINE Pay 收款碼">
+  <form method="post" action="/b/{{ token }}/report" class="form">
+    <label>LINE Pay 付款人名稱
+      <input name="linepay_payer_name" maxlength="40" required autocomplete="off">
+    </label>
+    <label>付款時間
+      <input name="linepay_paid_at" type="datetime-local" required>
+    </label>
+    <button class="btn" type="submit">我已完成付款，送出回報</button>
+  </form>
+  {% endif %}
+  {% if methods | length > 1 %}
+  <form method="post" action="/b/{{ token }}/agree" class="switch">
+    <input type="hidden" name="agree" value="yes">
+    <input type="hidden" name="method" value="{{ 'linepay_qr' if b.payment_method == 'bank_transfer' else 'bank_transfer' }}">
+    <button class="link" type="submit">改用{{ 'LINE Pay' if b.payment_method == 'bank_transfer' else '銀行轉帳' }}支付</button>
+  </form>
+  {% endif %}
+</section>
+{% endif %}
+
+{% if b.status in ('pending', 'reported', 'confirmed') %}
+<section class="panel card">
+  <h2>訂房須知</h2>
+  <ol class="notice">
+    {% for item in notice_items %}
+    <li><h3>{{ item.title }}</h3><p>{{ item.text }}</p></li>
+    {% endfor %}
+  </ol>
+
+  {% if b.status == 'pending' and not b.agreed_at %}
+  {% if methods %}
+  <form method="post" action="/b/{{ token }}/agree" class="form">
+    <label class="check">
+      <input type="checkbox" name="agree" value="yes" required>
+      <span>我已閱讀並同意以上訂房須知</span>
+    </label>
+    <fieldset>
+      <legend>訂金支付方式</legend>
+      {% if 'bank_transfer' in methods %}
+      <label class="check"><input type="radio" name="method" value="bank_transfer" required {% if methods | length == 1 %}checked{% endif %}><span>銀行轉帳</span></label>
+      {% endif %}
+      {% if 'linepay_qr' in methods %}
+      <label class="check"><input type="radio" name="method" value="linepay_qr" required {% if methods | length == 1 %}checked{% endif %}><span>LINE Pay</span></label>
+      {% endif %}
+    </fieldset>
+    <button class="btn" type="submit">同意並前往付款</button>
+  </form>
+  {% else %}
+  <p class="error">付款方式尚未設定完成，請透過 LINE 官方帳號 {{ s.contact_line }} 與我們聯絡。</p>
+  {% endif %}
+  {% elif b.agreed_at %}
+  <p class="agreed">您已於 {{ b.agreed_at | datetime_tw }} 同意以上須知。</p>
+  {% endif %}
+</section>
+{% endif %}
+
+{% if b.status == 'confirmed' %}
+<section class="panel card">
+  <h2>取消與更改</h2>
+  <p>{% if b.free_cancel_until %}最後免費取消時間：{{ b.free_cancel_until | datetime_tw }}（台灣時間）前。{% else %}此訂單已超過免費取消期限。{% endif %}</p>
+  <p>{{ s.cancel_method }}</p>
+</section>
+{% endif %}
+
+{% endblock %}

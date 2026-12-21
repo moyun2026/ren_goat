@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <rect width="240" height="240" fill="#fff"/>
+  <rect x="20" y="20" width="200" height="200" fill="none" stroke="#001a09" stroke-width="4" stroke-dasharray="10 6"/>
+  <text x="120" y="112" text-anchor="middle" font-size="18" fill="#001a09" font-family="sans-serif">LINE Pay 收款碼</text>
+  <text x="120" y="142" text-anchor="middle" font-size="14" fill="#7a4a00" font-family="sans-serif">（範例圖，請換成實際收款碼）</text>
+</svg>
