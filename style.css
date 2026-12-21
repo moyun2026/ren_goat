@@ -5,7 +5,7 @@
   --ink-soft: rgba(244, 242, 236, 0.68);
   --line: rgba(244, 242, 236, 0.18);
   --panel-lift: rgba(244, 242, 236, 0.06);
-  --font: "Songti TC", "宋體-繁", "STSongti-TC-Regular", "Noto Serif TC", "PMingLiU", serif;
+  --font: "Noto Serif TC", "Songti TC", "宋體-繁", "PMingLiU", serif;   /* 思源宋體，由 Google Fonts 載入 */
   --banner: #392613;        /* 頂端橫幅色 */
   --side: 220px;
   --wrap: 1120px;
