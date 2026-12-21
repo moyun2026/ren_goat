@@ -3,7 +3,7 @@
 #
 # 用法（在伺服器上）：
 #   DOMAIN=example.com bash setup-server.sh
-#   DOMAIN=example.com BACKEND_PORT=8080 bash setup-server.sh   # 後端上線後重跑，開啟 /api 反向代理
+#   DOMAIN=example.com BACKEND_PORT=8100 bash setup-server.sh   # 後端上線後重跑，開啟後端反向代理
 #
 # DOMAIN 填裸網域（不含 www）。主要網址是 https://www.DOMAIN，裸網域 301 轉過去。
 # 執行前 DNS 的 A 記錄（@ 與 www）要先指到這台機器，Caddy 才申請得到憑證。
@@ -17,7 +17,8 @@
 #       /var/lib/ren_goat      SQLite 資料庫（goat:goat 750，不在網站根目錄下）
 #       /var/backups/ren_goat  每日備份（root 700，保留 14 天）
 #   - 每日 04:10 用 sqlite3 .backup 備份 /var/lib/ren_goat/*.db（資料庫還不存在時略過）
-#   - 寫入 Caddyfile；有給 BACKEND_PORT 時把 /api/* 反向代理到 127.0.0.1:BACKEND_PORT
+#   - 寫入 Caddyfile；有給 BACKEND_PORT 時把 /api/*、/b/*、/admin 反向代理到
+#     127.0.0.1:BACKEND_PORT；全站 header 用 ? 前綴，後端自己帶的標頭不會被蓋掉
 # 重跑是安全的：不會動到既有的網站檔案、資料庫與備份；Caddyfile 會重新產生。
 
 set -euo pipefail
@@ -42,8 +43,8 @@ say() { printf '\n\033[1;33m▶ %s\033[0m\n' "$*"; }
 
 say "更新系統並安裝 Caddy、sqlite3、防火牆、自動安全更新"
 export DEBIAN_FRONTEND=noninteractive
-apt-get update -qq
-apt-get install -y -qq caddy sqlite3 ufw unattended-upgrades rsync cron >/dev/null
+apt-get -o DPkg::Lock::Timeout=300 update -qq
+apt-get -o DPkg::Lock::Timeout=300 install -y -qq caddy sqlite3 ufw unattended-upgrades rsync cron >/dev/null
 dpkg-reconfigure -f noninteractive unattended-upgrades >/dev/null 2>&1 || true
 timedatectl set-timezone Asia/Taipei
 
@@ -83,7 +84,8 @@ say "寫入 /etc/caddy/Caddyfile（www.$DOMAIN 為主，$DOMAIN 轉址）"
 API_BLOCK=""
 if [[ -n "$BACKEND_PORT" ]]; then
   API_BLOCK="
-	handle /api/* {
+	@backend path /api/* /b/* /admin
+	handle @backend {
 		reverse_proxy 127.0.0.1:$BACKEND_PORT
 	}
 "
@@ -92,8 +94,8 @@ cat > /etc/caddy/Caddyfile <<EOF
 www.$DOMAIN {
 	encode zstd gzip
 	header {
-		X-Content-Type-Options nosniff
-		Referrer-Policy strict-origin-when-cross-origin
+		?X-Content-Type-Options nosniff
+		?Referrer-Policy strict-origin-when-cross-origin
 	}
 $API_BLOCK
 	handle {
@@ -111,4 +113,4 @@ systemctl enable caddy >/dev/null
 systemctl reload caddy || systemctl restart caddy
 
 say "完成。接著在本機執行 deploy/sync.sh 上傳網站檔案。"
-[[ -n "$BACKEND_PORT" ]] || echo "（/api 反向代理尚未開啟；後端上線後以 BACKEND_PORT=<埠號> 重跑本腳本）"
+[[ -n "$BACKEND_PORT" ]] || echo "（後端反向代理尚未開啟；後端上線後以 BACKEND_PORT=<埠號> 重跑本腳本）"
