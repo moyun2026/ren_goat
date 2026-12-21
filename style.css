@@ -426,8 +426,14 @@ main:has(.fill) { padding-bottom: 32px; }
   .about-grid { gap: 32px; }
   .photo { min-height: 240px; }
   .info, .booking { padding: 28px 24px; }
+  /* 單欄排列時不撐滿畫面高度，避免欄位被拉長出現空白 */
+  .section.fill { display: block; min-height: 0; }
+  .section.fill .booking { grid-template-rows: none; }
+  .section.fill .booking label:has(textarea) { grid-template-rows: none; }
   .section.fill .booking, .section.fill .booking-side { padding: 28px 24px; }
-  .section.fill .booking textarea { min-height: 110px; }
+  .section.fill .booking textarea { height: auto; min-height: 110px; }
+  .map { min-height: 0; }
+  .map iframe { min-height: 360px; }
   .notice { padding: 8px 24px; }
   .notice li { grid-template-columns: 2.4em 1fr; }
   .notice p { grid-column: 2; margin-top: 4px; }
