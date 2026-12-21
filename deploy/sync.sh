@@ -14,7 +14,7 @@ cd "$(dirname "$0")/.."
 
 rsync -az --delete \
   --exclude '.git/' --exclude '.gitignore' --exclude '.claude/' \
-  --exclude '.DS_Store' --exclude '.gitkeep' --exclude 'deploy/' --exclude 'backend/' \
+  --exclude '.DS_Store' --exclude '.gitkeep' --exclude 'deploy/' --exclude 'backend/' --exclude 'ios/' \
   ./ "$HOST:/srv/ren_goat/"
 
 echo "已上傳到 $HOST:/srv/ren_goat/"
