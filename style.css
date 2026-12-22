@@ -402,8 +402,11 @@ main:has(.fill) { padding-bottom: 32px; }
   background: var(--banner);
   border: 1px solid var(--line);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
-  transition: transform 0.25s ease;
+  translate: 0 var(--float-shift, 0px);
+  transition: transform 0.25s ease, translate 0.25s ease;
 }
+/* 拖曳中不要過場，才會跟手 */
+.float-contact.is-dragging { transition: none; }
 /* 收合：整塊滑出畫面右側，只留下左邊的箭頭把手貼在邊緣 */
 .float-contact.is-collapsed { transform: translateX(calc(100% - var(--float-tab) + var(--float-right))); }
 .float-contact button, .float-contact a {
@@ -418,7 +421,11 @@ main:has(.fill) { padding-bottom: 32px; }
 }
 .float-contact a:hover, .float-contact a:focus-visible,
 .float-contact button:hover, .float-contact button:focus-visible { background: var(--panel-lift); }
-.float-contact .float-toggle { width: var(--float-tab); border-right: 1px solid var(--line); }
+/* 把手：點一下收合，按住可上下拖；touch-action 讓手機拖它時頁面不跟著捲 */
+.float-contact .float-toggle { width: var(--float-tab); border-right: 1px solid var(--line); gap: 6px; place-content: center; cursor: grab; touch-action: none; }
+.float-contact.is-dragging .float-toggle { cursor: grabbing; }
+/* 把手下方三條短線，暗示可以拖 */
+.float-toggle::after { content: ""; width: 10px; height: 8px; opacity: 0.55; background: repeating-linear-gradient(to bottom, currentColor 0 1px, transparent 1px 3.5px); }
 .float-toggle svg { width: 14px; height: 14px; transition: transform 0.25s ease; }
 .float-contact.is-collapsed .float-toggle svg { transform: rotate(180deg); }
 .float-items { display: flex; flex-direction: column; gap: 6px; padding: 6px; }
