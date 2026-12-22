@@ -128,7 +128,7 @@ main { padding: 0 40px 96px; overflow-y: auto; }
   border-bottom: 1px solid rgba(0, 26, 9, 0.35);
 }
 .section-head .num { font-size: 14px; letter-spacing: 0.2em; }
-.section-head h2 { font-size: 28px; font-weight: 500; letter-spacing: 0.2em; }
+.section-head h1 { font-size: 28px; font-weight: 500; letter-spacing: 0.2em; }
 
 /* ── 首屏 ───────────────────────── */
 .hero {
@@ -228,7 +228,7 @@ main { padding: 0 40px 96px; overflow-y: auto; }
 /* 手機版的房型切換列，桌機不顯示 */
 .room-tabs { display: none; }
 .room-body { padding: 28px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
-.room h3 { font-size: 20px; font-weight: 500; letter-spacing: 0.16em; }
+.room h2 { font-size: 20px; font-weight: 500; letter-spacing: 0.16em; }
 .room p { color: var(--ink-soft); font-size: 15px; }
 .room-list { list-style: none; display: grid; gap: 6px; font-size: 14px; }
 .room-list li { padding-left: 1.1em; position: relative; }
@@ -262,7 +262,7 @@ main { padding: 0 40px 96px; overflow-y: auto; }
 }
 .notice li:last-child { border-bottom: 0; }
 .notice li::before { content: counter(notice, decimal-leading-zero); font-size: 13px; color: var(--ink-soft); letter-spacing: 0.2em; }
-.notice h3 { font-size: 21px; font-weight: 500; letter-spacing: 0.16em; }
+.notice h2 { font-size: 21px; font-weight: 500; letter-spacing: 0.16em; }
 .notice p { color: var(--ink-soft); font-size: 18px; }
 /* 第七條下方的停車地圖：橫跨整列 */
 /* Google 我的地圖上方的標題列會顯示建立者帳號，往上推 66px 裁掉 */
@@ -283,7 +283,7 @@ main { padding: 0 40px 96px; overflow-y: auto; }
 .access-col .map { flex: 1; min-height: 280px; }
 /* 交通頁文字較多，收緊間距讓 1080p 不用捲動 */
 .access-grid .info { padding: 22px 36px; }
-.access-grid .info h3 { margin-bottom: 8px; padding-bottom: 10px; }
+.access-grid .info h2 { margin-bottom: 8px; padding-bottom: 10px; }
 .access-grid .info dl div { padding: 5px 0; grid-template-columns: 5.5em 1fr; }
 .access-grid .info dd { font-size: 15px; line-height: 1.7; }
 
@@ -301,13 +301,13 @@ main:has(.fill) { padding-bottom: 32px; }
 .section.fill .section-head { margin-bottom: 28px; }
 .section.fill .booking, .section.fill .booking-side { padding: 30px 40px; }
 .section.fill .booking { gap: 14px; }
-.section.fill .booking h3, .section.fill .booking-side h3 { margin-bottom: 14px; padding-bottom: 12px; }
-.section.fill .booking-side h3:not(:first-child) { margin-top: 24px; }
+.section.fill .booking h2, .section.fill .booking-side h2 { margin-bottom: 14px; padding-bottom: 12px; }
+.section.fill .booking-side h2:not(:first-child) { margin-top: 24px; }
 .section.fill .steps li { padding: 6px 0; }
 .section.fill .side-link { margin-top: 18px; padding-top: 14px; }
 .map { min-height: 360px; padding: 8px; display: flex; }
 .map iframe { flex: 1; width: 100%; min-height: 320px; border: 0; }
-.info h3, .booking h3 {
+.info h2, .booking h2 {
   font-size: 20px;
   font-weight: 500;
   letter-spacing: 0.2em;
@@ -321,7 +321,7 @@ main:has(.fill) { padding-bottom: 32px; }
 
 .booking-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; align-items: start; }
 .booking { display: grid; gap: 18px; }
-.booking h3 { margin-bottom: 6px; }
+.booking h2 { margin-bottom: 6px; }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 
 .booking label { display: grid; gap: 6px; font-size: 14px; color: var(--ink-soft); letter-spacing: 0.16em; }
@@ -362,7 +362,7 @@ main:has(.fill) { padding-bottom: 32px; }
 .line-result .form-actions { margin-top: 0; }
 .line-result .btn { padding: 10px 28px; font-size: 15px; }
 
-.booking-side h3:not(:first-child) { margin-top: 36px; }
+.booking-side h2:not(:first-child) { margin-top: 36px; }
 .steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
 .steps li {
   counter-increment: step;
@@ -472,7 +472,7 @@ main:has(.fill) { padding-bottom: 32px; }
   /* 底部留白要高過浮動聯絡視窗，捲到底時內容才不會被蓋住 */
   main { padding: 0 16px 108px; }
   .section { padding-top: 24px; }
-  .section-head h2 { font-size: 24px; }
+  .section-head h1 { font-size: 24px; }
   .hero { margin-top: 16px; padding: 28px 28px 0; min-height: 0; }
   .eyebrow { margin-bottom: 14px; }
   .hero-vertical { display: none; }
