@@ -46,3 +46,24 @@ if (roomTabs.length && roomList) {
     if (main.scrollTop > target) main.scrollTop = target;
   }));
 }
+
+// 浮動聯絡視窗：點箭頭收到畫面右側，再點一次展開；換頁後維持同樣狀態
+const floatBox = document.querySelector('.float-contact');
+const floatToggle = floatBox && floatBox.querySelector('.float-toggle');
+if (floatToggle) {
+  const floatItems = floatBox.querySelector('.float-items');
+  const setCollapsed = (collapsed) => {
+    floatBox.classList.toggle('is-collapsed', collapsed);
+    floatItems.inert = collapsed;
+    floatToggle.setAttribute('aria-expanded', String(!collapsed));
+    floatToggle.setAttribute('aria-label', collapsed ? '展開聯絡視窗' : '收合聯絡視窗');
+  };
+  let saved = false;
+  try { saved = sessionStorage.getItem('floatCollapsed') === '1'; } catch (e) {}
+  setCollapsed(saved);
+  floatToggle.addEventListener('click', () => {
+    const collapsed = !floatBox.classList.contains('is-collapsed');
+    setCollapsed(collapsed);
+    try { sessionStorage.setItem('floatCollapsed', collapsed ? '1' : '0'); } catch (e) {}
+  });
+}

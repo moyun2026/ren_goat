@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=20261222e">
+  <link rel="stylesheet" href="style.css?v=20261222q">
 </head>
 <body>
 
@@ -26,8 +26,8 @@
       <a href="about.html">關於我們</a>
       <a href="notice.html">訂房須知</a>
       <a href="rooms.html">房型</a>
+      <a href="booking.html">訂房</a>
       <a href="access.html">交通</a>
-      <a href="booking.html">訂房諮詢</a>
       <a href="reserved.html">保留</a>
     </nav>
   </aside>
@@ -41,13 +41,14 @@
         <p class="eyebrow">A QUIET STAY</p>
         <h1>在安靜的地方，<br>慢慢住一晚。<span class="todo">（待修正）</span></h1>
         <p class="lead">遠離喧囂的小民宿。沒有多餘的裝飾，只留下光線、風，和一張好睡的床。<span class="todo">（待修正）</span></p>
-        <a class="btn" href="booking.html">訂房諮詢</a>
+        <a class="btn" href="booking.html">訂房</a>
       </div>
       <ul class="hero-icons">
         <li><img src="images/icons/hiking.svg" alt="健行" width="128" height="128"></li>
         <li><img src="images/icons/bicycle.svg" alt="腳踏車" width="128" height="128"></li>
         <li><img src="images/icons/scooter.svg" alt="機車" width="128" height="128"></li>
         <li><img src="images/icons/motorcycle.svg" alt="重型機車" width="128" height="128"></li>
+        <li class="hero-icons-logo"><img src="images/logo/logo-en-white.png" alt="G.O.A.T" width="645" height="140"></li>
       </ul>
     </section>
 
@@ -60,31 +61,36 @@
       <span class="brand-en">山羊青旅</span>
       <span class="brand-zh">G.O.A.T</span>
     </div>
-    <p>© 2026 山羊青旅 G.O.A.T. 展示版本，內容與價格皆為範例。</p>
+    <p>山羊青旅 G.O.A.T. since 2018</p>
   </footer>
 
   <!-- 浮動聯絡視窗：LINE 連結取自 images/line/line.png 的 QR Code -->
   <aside class="float-contact" aria-label="快速聯絡">
-    <button type="button" class="float-line" aria-label="顯示 LINE QR Code" aria-haspopup="dialog">
-      <svg viewBox="0 0 48 48" aria-hidden="true">
-        <rect width="48" height="48" rx="11" fill="#06c755"/>
-        <ellipse cx="24" cy="22" rx="17.5" ry="14" fill="#fff"/>
-        <path d="M18 33.5l-1 7.5 9.5-6.5z" fill="#fff"/>
-        <text x="24" y="26.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="11.5" fill="#06c755">LINE</text>
-      </svg>
+    <button type="button" class="float-toggle" aria-label="收合聯絡視窗" aria-expanded="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <a href="tel:+886980541227" aria-label="撥打電話 0980-541-227" title="0980-541-227">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/>
-      </svg>
-    </a>
+    <div class="float-items">
+      <button type="button" class="float-line" aria-label="顯示 LINE QR Code" aria-haspopup="dialog">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="11" fill="#06c755"/>
+          <ellipse cx="24" cy="22" rx="17.5" ry="14" fill="#fff"/>
+          <path d="M18 33.5l-1 7.5 9.5-6.5z" fill="#fff"/>
+          <text x="24" y="26.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="11.5" fill="#06c755">LINE</text>
+        </svg>
+      </button>
+      <a href="tel:+886980541227" aria-label="撥打電話 0980-541-227" title="0980-541-227">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/>
+        </svg>
+      </a>
+    </div>
   </aside>
 
   <dialog class="line-modal" id="line-modal" aria-label="LINE QR Code">
     <img src="images/line/line.png" alt="LINE QR Code" width="260" height="260">
     <p>掃描加入 LINE</p>
   </dialog>
-  <script src="site.js?v=20261222e"></script>
+  <script src="site.js?v=20261222q"></script>
 
 </body>
 </html>

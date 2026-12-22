@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=20261222e">
+  <link rel="stylesheet" href="style.css?v=20261222q">
 </head>
 <body>
 
@@ -26,8 +26,8 @@
       <a href="about.html">關於我們</a>
       <a href="notice.html" aria-current="page">訂房須知</a>
       <a href="rooms.html">房型</a>
+      <a href="booking.html">訂房</a>
       <a href="access.html">交通</a>
-      <a href="booking.html">訂房諮詢</a>
       <a href="reserved.html">保留</a>
     </nav>
   </aside>
@@ -38,23 +38,22 @@
     <section class="section">
       <div class="section-head">
         <span class="num">02</span>
-        <h2>訂房須知</h2>
+        <h2>訂房須知<span class="todo">（待修正）</span></h2>
       </div>
-      <ol class="panel notice">
-        <li>
-        <h3></h3>
-        <p style="font-size:18px">
-        •最晚辦理入住接待時間為21:00逾時視同放棄住宿恕無法退款。<br>
-•為確保所有住客權益，無開放非住宿訪客進入住宿。<br>
-•最低入住年齡為18歲。<br>
-•全館室內禁菸，吸菸有戶外吸菸區。<br>
-•禁止攜帶寵物入住。<br>
-•訂房平台顯示之停車場為重機或一般機車之停放使用。<br>
-•有汽車停放需求者，可至中山路路邊車格或中央路四段22號收費停車場。<br>
-        <span class="todo">（待修正）</span>
-        
-        </p>
+      <div class="panel notice-panel">
+      <ol class="notice">
+        <li><h3>入住時間</h3><p>最晚辦理入住接待時間為 21:00，逾時視同放棄住宿，恕無法退款。</p></li>
+        <li><h3>訪客</h3><p>為確保所有住客權益，無開放非住宿訪客進入住宿。</p></li>
+        <li><h3>年齡限制</h3><p>最低入住年齡為 18 歲。</p></li>
+        <li><h3>禁菸</h3><p>全館室內禁菸，吸菸有戶外吸菸區。</p></li>
+        <li><h3>寵物</h3><p>禁止攜帶寵物入住。</p></li>
+        <li><h3>機車停放</h3><p>訂房平台顯示之停車場為重機或一般機車之停放使用。</p></li>
+        <li><h3>汽車停放</h3><p>有汽車停放需求者，可至中山路路邊車格或中央路四段 22 號收費停車場。</p>
+          <div class="notice-map"><iframe src="https://www.google.com/maps/d/embed?mid=1i_VicYCIQ1qIdGlmj8OnOe4Q50lUbMQ" title="周邊停車地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+        </li>
       </ol>
+      <img class="notice-logo" src="images/logo/logo-en-white.png" alt="G.O.A.T" width="645" height="140">
+      </div>
     </section>
 
   </main>
@@ -66,31 +65,36 @@
       <span class="brand-en">山羊青旅</span>
       <span class="brand-zh">G.O.A.T</span>
     </div>
-    <p>© 2026 山羊青旅 G.O.A.T. 展示版本，內容與價格皆為範例。</p>
+    <p>山羊青旅 G.O.A.T. since 2018</p>
   </footer>
 
   <!-- 浮動聯絡視窗：LINE 連結取自 images/line/line.png 的 QR Code -->
   <aside class="float-contact" aria-label="快速聯絡">
-    <button type="button" class="float-line" aria-label="顯示 LINE QR Code" aria-haspopup="dialog">
-      <svg viewBox="0 0 48 48" aria-hidden="true">
-        <rect width="48" height="48" rx="11" fill="#06c755"/>
-        <ellipse cx="24" cy="22" rx="17.5" ry="14" fill="#fff"/>
-        <path d="M18 33.5l-1 7.5 9.5-6.5z" fill="#fff"/>
-        <text x="24" y="26.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="11.5" fill="#06c755">LINE</text>
-      </svg>
+    <button type="button" class="float-toggle" aria-label="收合聯絡視窗" aria-expanded="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <a href="tel:+886980541227" aria-label="撥打電話 0980-541-227" title="0980-541-227">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/>
-      </svg>
-    </a>
+    <div class="float-items">
+      <button type="button" class="float-line" aria-label="顯示 LINE QR Code" aria-haspopup="dialog">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="11" fill="#06c755"/>
+          <ellipse cx="24" cy="22" rx="17.5" ry="14" fill="#fff"/>
+          <path d="M18 33.5l-1 7.5 9.5-6.5z" fill="#fff"/>
+          <text x="24" y="26.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="11.5" fill="#06c755">LINE</text>
+        </svg>
+      </button>
+      <a href="tel:+886980541227" aria-label="撥打電話 0980-541-227" title="0980-541-227">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/>
+        </svg>
+      </a>
+    </div>
   </aside>
 
   <dialog class="line-modal" id="line-modal" aria-label="LINE QR Code">
     <img src="images/line/line.png" alt="LINE QR Code" width="260" height="260">
     <p>掃描加入 LINE</p>
   </dialog>
-  <script src="site.js?v=20261222e"></script>
+  <script src="site.js?v=20261222q"></script>
 
 </body>
 </html>

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=20261222e">
+  <link rel="stylesheet" href="style.css?v=20261222q">
 </head>
 <body>
 
@@ -26,8 +26,8 @@
       <a href="about.html">關於我們</a>
       <a href="notice.html">訂房須知</a>
       <a href="rooms.html" aria-current="page">房型</a>
+      <a href="booking.html">訂房</a>
       <a href="access.html">交通</a>
-      <a href="booking.html">訂房諮詢</a>
       <a href="reserved.html">保留</a>
     </nav>
   </aside>
@@ -42,8 +42,8 @@
       </div>
       <div class="room-tabs" role="tablist" aria-label="房型">
         <button type="button" role="tab" id="room-tab-0" aria-controls="room-0" aria-selected="true">雙人套房</button>
-        <button type="button" role="tab" id="room-tab-1" aria-controls="room-1" aria-selected="false">雙人雅房（共用衛浴）</button>
-        <button type="button" role="tab" id="room-tab-2" aria-controls="room-2" aria-selected="false">單人雅房（共用衛浴）</button>
+        <button type="button" role="tab" id="room-tab-1" aria-controls="room-1" aria-selected="false">雙人雅房<small>（共用衛浴）</small></button>
+        <button type="button" role="tab" id="room-tab-2" aria-controls="room-2" aria-selected="false">單人雅房<small>（共用衛浴）</small></button>
         <button type="button" role="tab" id="room-tab-3" aria-controls="room-3" aria-selected="false">混宿床位</button>
       </div>
       <div class="rooms">
@@ -78,7 +78,7 @@
             <h3>雙人雅房<br>（共用衛浴）</h3>
             <p>獨立房型，適合 1–2 人入住，獨旅、出差或帶上旅伴皆宜。</p>
             <ul class="room-list"><li>單人床兩張</li><li>雙人和室工作檯面與坐墊</li><li>獨立空調</li><li>無線網路</li><li>吹風機</li><li>對外窗</li></ul>
-            <p class="room-note">無獨立衛浴，使用房外的乾濕分離共用衛浴（提供洗髮精、沐浴乳）。毛巾、牙刷等個人衛生用品需自備。</p>
+            <p class="room-note"><span class="hl">無獨立衛浴</span>，使用房外的乾濕分離共用衛浴（提供洗髮精、沐浴乳）。毛巾、牙刷等個人衛生用品需自備。</p>
             <p class="room-note">上限兩人，不開放嬰幼兒及加床。</p>
           </div>
         </article>
@@ -96,7 +96,7 @@
             <h3>單人雅房<br>（共用衛浴）</h3>
             <p>獨立房型，獨旅、出差皆適合。</p>
             <ul class="room-list"><li>單人床</li><li>工作檯面與坐墊</li><li>獨立空調</li><li>無線網路</li><li>吹風機</li><li>對外窗</li></ul>
-            <p class="room-note">無獨立衛浴，使用房外的乾濕分離共用衛浴（提供洗髮精、沐浴乳）。毛巾、牙刷等個人衛生用品需自備。</p>
+            <p class="room-note"><span class="hl">無獨立衛浴</span>，使用房外的乾濕分離共用衛浴（提供洗髮精、沐浴乳）。毛巾、牙刷等個人衛生用品需自備。</p>
             <p class="room-note">上限一人，不開放嬰幼兒及加床。</p>
           </div>
         </article>
@@ -114,7 +114,7 @@
             <h3>上下舖床位</h3>
             <p>六人男女混合房，一人使用一個床位，經濟實惠的獨旅好選擇。</p>
             <ul class="room-list"><li>單人床</li><li>遮光隱私捲簾</li><li>閱讀燈</li><li>插座兩個</li><li>獨立空調</li><li>無線網路</li></ul>
-            <p class="room-note">無獨立衛浴，使用房外的乾濕分離共用衛浴（提供洗髮精、沐浴乳、吹風機）。毛巾、牙刷等個人衛生用品需自備。</p>
+            <p class="room-note"><span class="hl">無獨立衛浴</span>，使用房外的乾濕分離共用衛浴（提供洗髮精、沐浴乳、吹風機）。毛巾、牙刷等個人衛生用品需自備。</p>
             <p class="room-note">此房型非獨立房間，屬男女合宿；介意者請選擇其他獨立房型。</p>
             <p class="room-note">房內禁止飲食（可飲水），用餐請至一樓大廳。</p>
             <p class="room-note">同組客人上限 2 位，恕不接待 2 人以上之團體。</p>
@@ -133,31 +133,36 @@
       <span class="brand-en">山羊青旅</span>
       <span class="brand-zh">G.O.A.T</span>
     </div>
-    <p>© 2026 山羊青旅 G.O.A.T. 展示版本，內容與價格皆為範例。</p>
+    <p>山羊青旅 G.O.A.T. since 2018</p>
   </footer>
 
   <!-- 浮動聯絡視窗：LINE 連結取自 images/line/line.png 的 QR Code -->
   <aside class="float-contact" aria-label="快速聯絡">
-    <button type="button" class="float-line" aria-label="顯示 LINE QR Code" aria-haspopup="dialog">
-      <svg viewBox="0 0 48 48" aria-hidden="true">
-        <rect width="48" height="48" rx="11" fill="#06c755"/>
-        <ellipse cx="24" cy="22" rx="17.5" ry="14" fill="#fff"/>
-        <path d="M18 33.5l-1 7.5 9.5-6.5z" fill="#fff"/>
-        <text x="24" y="26.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="11.5" fill="#06c755">LINE</text>
-      </svg>
+    <button type="button" class="float-toggle" aria-label="收合聯絡視窗" aria-expanded="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <a href="tel:+886980541227" aria-label="撥打電話 0980-541-227" title="0980-541-227">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/>
-      </svg>
-    </a>
+    <div class="float-items">
+      <button type="button" class="float-line" aria-label="顯示 LINE QR Code" aria-haspopup="dialog">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="11" fill="#06c755"/>
+          <ellipse cx="24" cy="22" rx="17.5" ry="14" fill="#fff"/>
+          <path d="M18 33.5l-1 7.5 9.5-6.5z" fill="#fff"/>
+          <text x="24" y="26.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="11.5" fill="#06c755">LINE</text>
+        </svg>
+      </button>
+      <a href="tel:+886980541227" aria-label="撥打電話 0980-541-227" title="0980-541-227">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/>
+        </svg>
+      </a>
+    </div>
   </aside>
 
   <dialog class="line-modal" id="line-modal" aria-label="LINE QR Code">
     <img src="images/line/line.png" alt="LINE QR Code" width="260" height="260">
     <p>掃描加入 LINE</p>
   </dialog>
-  <script src="site.js?v=20261222e"></script>
+  <script src="site.js?v=20261222q"></script>
 
 </body>
 </html>
