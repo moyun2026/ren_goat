@@ -211,9 +211,23 @@ main { padding: 0 40px 96px; overflow-y: auto; }
 
 .room { display: flex; flex-direction: column; }
 .room-photo { aspect-ratio: 4 / 3; background: var(--panel-lift); }
+.room-cover { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--panel-lift); }
+.room-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 4px; }
+.room-thumb { padding: 0; border: 0; background: none; cursor: pointer; opacity: 0.55; transition: opacity 0.2s; }
+.room-thumb:hover, .room-thumb:focus-visible, .room-thumb[aria-current="true"] { opacity: 1; }
+.room-thumb img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.about-photos { display: grid; gap: 16px; align-content: start; }
+.about-photos img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
 .room-body { padding: 28px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
 .room h3 { font-size: 20px; font-weight: 400; letter-spacing: 0.16em; }
 .room p { color: var(--ink-soft); font-size: 15px; }
+.room-list { list-style: none; display: grid; gap: 6px; font-size: 14px; }
+.room-list li { padding-left: 1.1em; position: relative; }
+.room-list li::before { content: "・"; position: absolute; left: -0.2em; color: var(--ink-soft); }
+.room .room-note { font-size: 13px; line-height: 1.8; }
+.plain-list { list-style: none; display: grid; gap: 4px; margin-top: 4px; }
+.plain-list li { padding-left: 1.1em; position: relative; }
+.plain-list li::before { content: "・"; position: absolute; left: -0.2em; color: var(--ink-soft); }
 .room-foot {
   margin-top: auto;
   padding-top: 16px;
@@ -244,7 +258,12 @@ main { padding: 0 40px 96px; overflow-y: auto; }
 .reserved { padding: 72px 40px; text-align: center; color: var(--ink-soft); letter-spacing: 0.3em; }
 
 /* ── 交通與預約 ─────────────────── */
-.access-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.access-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; }
+/* 交通頁文字較多，收緊間距讓 1080p 不用捲動 */
+.access-grid .info { padding: 22px 36px; }
+.access-grid .info h3 { margin-bottom: 8px; padding-bottom: 10px; }
+.access-grid .info dl div { padding: 5px 0; grid-template-columns: 5.5em 1fr; }
+.access-grid .info dd { font-size: 15px; line-height: 1.7; }
 
 .info, .booking { padding: 40px; }
 /* 交通頁：整個區塊撐滿中間的可視範圍，畫面夠高時（如 1920×1080）不用捲動就能看完 */

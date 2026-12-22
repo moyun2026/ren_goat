@@ -11,3 +11,14 @@ if (lineModal) {
     if (!inside) lineModal.close();
   });
 }
+
+// 房型頁：點縮圖切換上方的大圖
+document.querySelectorAll('.room-gallery').forEach((gallery) => {
+  const cover = gallery.querySelector('.room-cover');
+  const thumbs = gallery.querySelectorAll('.room-thumb');
+  thumbs.forEach((thumb) => thumb.addEventListener('click', () => {
+    cover.src = thumb.dataset.src;
+    thumbs.forEach((t) => t.removeAttribute('aria-current'));
+    thumb.setAttribute('aria-current', 'true');
+  }));
+});
