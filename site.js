@@ -22,3 +22,27 @@ document.querySelectorAll('.room-gallery').forEach((gallery) => {
     thumb.setAttribute('aria-current', 'true');
   }));
 });
+
+// 房型頁（手機版）：切換列一次顯示一種房型；桌機版四種並排，不受影響
+const roomTabs = document.querySelectorAll('.room-tabs [role="tab"]');
+const roomList = document.querySelector('.rooms');
+if (roomTabs.length && roomList) {
+  const showRoom = (tab) => {
+    roomTabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+    roomList.querySelectorAll('.room').forEach((room) => {
+      room.classList.toggle('is-active', room.id === tab.getAttribute('aria-controls'));
+    });
+  };
+  roomList.classList.add('tabbed');
+  showRoom(roomTabs[0]);
+  roomTabs.forEach((tab) => tab.addEventListener('click', () => {
+    showRoom(tab);
+    // 已經往下捲的話，回到切換列的位置，從新房型的照片開始看
+    const main = document.querySelector('main');
+    const bar = tab.parentElement;
+    // 切換列固定在頂端時自己的位置會變，所以用房型列表的位置來算
+    const listTop = main.scrollTop + roomList.getBoundingClientRect().top - main.getBoundingClientRect().top;
+    const target = listTop - bar.offsetHeight - 16;
+    if (main.scrollTop > target) main.scrollTop = target;
+  }));
+}

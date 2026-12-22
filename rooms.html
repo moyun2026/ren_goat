@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=20261222c">
+  <link rel="stylesheet" href="style.css?v=20261222d">
 </head>
 <body>
 
@@ -40,8 +40,14 @@
         <span class="num">03</span>
         <h2>房型介紹</h2>
       </div>
+      <div class="room-tabs" role="tablist" aria-label="房型">
+        <button type="button" role="tab" id="room-tab-0" aria-controls="room-0" aria-selected="true">雙人套房</button>
+        <button type="button" role="tab" id="room-tab-1" aria-controls="room-1" aria-selected="false">雙人雅房</button>
+        <button type="button" role="tab" id="room-tab-2" aria-controls="room-2" aria-selected="false">單人雅房</button>
+        <button type="button" role="tab" id="room-tab-3" aria-controls="room-3" aria-selected="false">床位</button>
+      </div>
       <div class="rooms">
-        <article class="panel room">
+        <article class="panel room" id="room-0" aria-labelledby="room-tab-0">
           <div class="room-gallery">
             <img class="room-cover" src="images/rooms/web/suite-1.jpg" alt="雙人套房" loading="lazy">
             <div class="room-thumbs">
@@ -58,7 +64,7 @@
             <p class="room-note">上限兩人，不開放嬰幼兒及加床。</p>
           </div>
         </article>
-        <article class="panel room">
+        <article class="panel room" id="room-1" aria-labelledby="room-tab-1">
           <div class="room-gallery">
             <img class="room-cover" src="images/rooms/web/double-2.jpg" alt="雙人雅房" loading="lazy">
             <div class="room-thumbs">
@@ -76,7 +82,7 @@
             <p class="room-note">上限兩人，不開放嬰幼兒及加床。</p>
           </div>
         </article>
-        <article class="panel room">
+        <article class="panel room" id="room-2" aria-labelledby="room-tab-2">
           <div class="room-gallery">
             <img class="room-cover" src="images/rooms/web/single-2.jpg" alt="單人雅房" loading="lazy">
             <div class="room-thumbs">
@@ -94,7 +100,7 @@
             <p class="room-note">上限一人，不開放嬰幼兒及加床。</p>
           </div>
         </article>
-        <article class="panel room">
+        <article class="panel room" id="room-3" aria-labelledby="room-tab-3">
           <div class="room-gallery">
             <img class="room-cover" src="images/rooms/web/dorm-3.jpg" alt="上下舖床位" loading="lazy">
             <div class="room-thumbs">
@@ -150,7 +156,7 @@
     <img src="images/line/line.png" alt="LINE QR Code" width="260" height="260">
     <p>掃描加入 LINE</p>
   </dialog>
-  <script src="site.js?v=20261222c"></script>
+  <script src="site.js?v=20261222d"></script>
 
 </body>
 </html>

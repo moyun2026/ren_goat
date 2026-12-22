@@ -219,6 +219,8 @@ main { padding: 0 40px 96px; overflow-y: auto; }
 .room-thumb img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .about-photos { display: grid; gap: 16px; align-content: start; }
 .about-photos img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+/* 手機版的房型切換列，桌機不顯示 */
+.room-tabs { display: none; }
 .room-body { padding: 28px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
 .room h3 { font-size: 20px; font-weight: 500; letter-spacing: 0.16em; }
 .room p { color: var(--ink-soft); font-size: 15px; }
@@ -447,6 +449,31 @@ main:has(.fill) { padding-bottom: 32px; }
   .hero-meta { gap: 32px; margin-top: 56px; }
   .about-grid, .access-grid, .rooms, .booking-grid { grid-template-columns: 1fr; }
   .about-grid { gap: 32px; }
+  /* 房型頁：切換列固定在捲動區頂端，一次只顯示一種房型 */
+  .room-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    margin: 0 -16px 16px;
+    padding: 8px 16px;
+    gap: 4px;
+    background: var(--bg);
+  }
+  .room-tabs button {
+    padding: 10px 2px;
+    border: 1px solid var(--panel);
+    background: transparent;
+    color: var(--panel);
+    font: inherit;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+  }
+  .room-tabs button[aria-selected="true"] { background: var(--panel); color: var(--ink); }
+  .rooms.tabbed .room:not(.is-active) { display: none; }
+  main:has(.room-tabs) .section-head { margin-bottom: 12px; }
   .photo { min-height: 240px; }
   .info, .booking { padding: 28px 24px; }
   /* 單欄排列時不撐滿畫面高度，避免欄位被拉長出現空白 */
