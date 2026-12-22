@@ -100,6 +100,12 @@ www.$DOMAIN {
 $API_BLOCK
 	handle {
 		root * $SITE_DIR
+		# HTML/CSS/JS 每次都向伺服器重新驗證（沒變回 304），避免新 HTML 配到舊 CSS；
+		# 圖片檔名不帶版本號，只快取 1 小時。只作用在官網靜態檔，不影響後端路徑。
+		@images path /images/*
+		@pages not path /images/*
+		header @images Cache-Control "public, max-age=3600"
+		header @pages Cache-Control no-cache
 		file_server
 	}
 }
