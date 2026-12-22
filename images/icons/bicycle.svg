@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <title>腳踏車 Bicycle</title>
+  <g stroke="#BFBFBF" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="27" cy="86" r="19" stroke-width="5"/>
+    <circle cx="101" cy="86" r="19" stroke-width="5"/>
+    <path d="M27 86 46 54 60 86H27M46 54h39L60 86M85 54l16 32M46 54l-6-15M85 54l-6-14h16c8 0 9 12 2 14" stroke-width="5"/>
+    <path d="M34 39h15" stroke-width="6"/>
+    <circle cx="60" cy="86" r="5" stroke-width="3.5"/>
+    <path d="M60 86l7 9h6" stroke-width="3.5"/>
+  </g>
+</svg>

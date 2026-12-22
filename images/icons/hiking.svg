@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <title>健行者 Hiking</title>
+  <g fill="#BFBFBF">
+    <circle cx="72" cy="23" r="7.3"/>
+    <path d="M57 35c-5-3-10-3-14-1-5 3-7 8-9 14l-4 13c-1 5 2 8 7 9l8 1 12-36Z"/>
+  </g>
+  <g stroke="#BFBFBF" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M64 39c-4 8-8 20-10 31" stroke-width="12"/>
+    <path d="M64 42l7 14 14 5" stroke-width="7.5"/>
+    <path d="M60 44 50 58 46 74" stroke-width="7.5"/>
+    <path d="M54 69l15 21 5 15h9M54 69 45 88 32 104l8 4" stroke-width="9.5"/>
+    <path d="M86 57v51" stroke-width="3.8"/>
+  </g>
+</svg>

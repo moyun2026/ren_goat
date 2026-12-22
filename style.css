@@ -177,15 +177,15 @@ main { padding: 0 40px 96px; overflow-y: auto; }
 }
 .btn:hover, .btn:focus-visible { background: var(--ink); color: var(--panel); }
 
-.hero-meta {
+.hero-icons {
   display: flex;
-  gap: 56px;
+  gap: 48px;
   margin-top: 72px;
   padding: 24px 0 28px;
   border-top: 1px solid var(--line);
+  list-style: none;
 }
-.hero-meta dt { font-size: 13px; color: var(--ink-soft); letter-spacing: 0.3em; }
-.hero-meta dd { font-size: 22px; }
+.hero-icons img { display: block; width: 64px; height: 64px; }
 
 /* ── 關於 ───────────────────────── */
 .about-grid {
@@ -446,7 +446,9 @@ main:has(.fill) { padding-bottom: 32px; }
   .section-head h2 { font-size: 24px; }
   .hero { margin-top: 16px; padding: 56px 28px 0; min-height: 0; }
   .hero-vertical { display: none; }
-  .hero-meta { gap: 32px; margin-top: 56px; }
+  /* 靠左排，避開右下角的浮動聯絡視窗 */
+  .hero-icons { gap: 16px; margin-top: 56px; }
+  .hero-icons img { width: 44px; height: 44px; }
   .about-grid, .access-grid, .rooms, .booking-grid { grid-template-columns: 1fr; }
   .about-grid { gap: 32px; }
   /* 房型頁：切換列固定在捲動區頂端，一次只顯示一種房型 */

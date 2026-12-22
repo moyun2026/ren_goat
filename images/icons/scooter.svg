@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <title>機車 Scooter</title>
+  <g stroke="#BFBFBF" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="29" cy="87" r="16.5" stroke-width="6.5"/>
+    <circle cx="100" cy="87" r="16.5" stroke-width="6.5"/>
+    <path d="M29 87l7-17M100 87l-7-28" stroke-width="6.5"/>
+    <path d="M85 39l-6-13-5-3M85 39H77" stroke-width="5.5"/>
+    <rect x="21" y="43" width="40" height="9" rx="4.5" fill="#BFBFBF" stroke="none"/>
+  </g>
+  <g fill="#BFBFBF">
+    <circle cx="72" cy="21" r="5"/>
+    <circle cx="29" cy="87" r="4.2"/>
+    <circle cx="100" cy="87" r="4.2"/>
+    <path d="M18 56c7-5 19-6 29-5l10 1c4 0 5 3 3 6l-4 11c-2 5 1 9 6 9h17c3-4 6-9 6-15V42c0-7 5-12 12-12h3c7 0 11 5 11 12s-4 11-11 12h-2l3 9c7 1 13 4 17 9 2 3 0 5-3 4-12-5-23-1-30 9H56c-7 0-13-6-18-8-8-4-16-2-24 0-4 1-6-1-4-5l2-7c1-4 3-7 6-9Z"/>
+  </g>
+</svg>
