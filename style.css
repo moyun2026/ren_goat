@@ -24,6 +24,7 @@ body {
   background: var(--bg);
   color: var(--panel);
   font-family: var(--font);
+  font-weight: 500;
   font-size: 17px;
   line-height: 1.9;
   letter-spacing: 0.04em;
@@ -42,7 +43,7 @@ a { color: inherit; text-decoration: none; }
 /* 內容尚未確認的標記 */
 .todo {
   font-size: 12px;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: 0.04em;
   white-space: nowrap;
   color: #d9a441;
@@ -125,7 +126,7 @@ main { padding: 0 40px 96px; overflow-y: auto; }
   border-bottom: 1px solid rgba(0, 26, 9, 0.35);
 }
 .section-head .num { font-size: 14px; letter-spacing: 0.2em; }
-.section-head h2 { font-size: 28px; font-weight: 400; letter-spacing: 0.2em; }
+.section-head h2 { font-size: 28px; font-weight: 500; letter-spacing: 0.2em; }
 
 /* ── 首屏 ───────────────────────── */
 .hero {
@@ -154,7 +155,7 @@ main { padding: 0 40px 96px; overflow-y: auto; }
 
 .hero h1 {
   font-size: clamp(36px, 5.4vw, 64px);
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.45;
   letter-spacing: 0.1em;
   margin-bottom: 28px;
@@ -219,7 +220,7 @@ main { padding: 0 40px 96px; overflow-y: auto; }
 .about-photos { display: grid; gap: 16px; align-content: start; }
 .about-photos img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
 .room-body { padding: 28px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
-.room h3 { font-size: 20px; font-weight: 400; letter-spacing: 0.16em; }
+.room h3 { font-size: 20px; font-weight: 500; letter-spacing: 0.16em; }
 .room p { color: var(--ink-soft); font-size: 15px; }
 .room-list { list-style: none; display: grid; gap: 6px; font-size: 14px; }
 .room-list li { padding-left: 1.1em; position: relative; }
@@ -251,7 +252,7 @@ main { padding: 0 40px 96px; overflow-y: auto; }
 }
 .notice li:last-child { border-bottom: 0; }
 .notice li::before { content: counter(notice, decimal-leading-zero); font-size: 13px; color: var(--ink-soft); letter-spacing: 0.2em; }
-.notice h3 { font-size: 18px; font-weight: 400; letter-spacing: 0.16em; }
+.notice h3 { font-size: 18px; font-weight: 500; letter-spacing: 0.16em; }
 .notice p { color: var(--ink-soft); font-size: 15px; }
 
 /* ── 保留頁 ─────────────────────── */
@@ -290,7 +291,7 @@ main:has(.fill) { padding-bottom: 32px; }
 .map iframe { flex: 1; width: 100%; min-height: 320px; border: 0; }
 .info h3, .booking h3 {
   font-size: 20px;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: 0.2em;
   margin-bottom: 24px;
   padding-bottom: 16px;
