@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=20261222q">
+  <link rel="stylesheet" href="style.css?v=20261222r">
 </head>
 <body>
 
@@ -150,13 +150,18 @@
     <img src="images/line/line.png" alt="LINE QR Code" width="260" height="260">
     <p>掃描加入 LINE</p>
   </dialog>
-  <script src="site.js?v=20261222q"></script>
+  <script src="site.js?v=20261222r"></script>
 
   <script>
     // 訂房諮詢：把表單內容整理成文字，開啟 LINE 官方帳號對話框並預先填好
     const LINE_OA_ID = '@719wssto';   // 取自 lin.ee/lfhvJAv
 
     const form = document.getElementById('booking');
+    // 從房型頁的「訂這間」過來時（booking.html?room=0～3），預先選好房型
+    const roomIndex = Number(new URLSearchParams(location.search).get('room'));
+    if (location.search.includes('room=') && Number.isInteger(roomIndex) && form.room.options[roomIndex]) {
+      form.room.selectedIndex = roomIndex;
+    }
     const note = document.getElementById('form-note');
     const result = document.getElementById('line-result');
     const lineText = document.getElementById('line-text');

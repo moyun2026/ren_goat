@@ -234,6 +234,8 @@ main { padding: 0 40px 96px; overflow-y: auto; }
 .room-list li { padding-left: 1.1em; position: relative; }
 .room-list li::before { content: "・"; position: absolute; left: -0.2em; color: var(--ink-soft); }
 .room .room-note { font-size: 13px; line-height: 1.8; }
+/* 「訂這間」：推到卡片底部，四張卡片的按鈕對齊 */
+.room-book { margin-top: auto; align-self: flex-start; padding: 10px 28px; font-size: 15px; }
 .plain-list { list-style: none; display: grid; gap: 4px; margin-top: 4px; }
 .plain-list li { padding-left: 1.1em; position: relative; }
 .plain-list li::before { content: "・"; position: absolute; left: -0.2em; color: var(--ink-soft); }
