@@ -141,15 +141,6 @@ main { padding: 0 40px 96px; overflow-y: auto; }
   justify-content: space-between;
 }
 
-.hero-vertical {
-  position: absolute;
-  top: 56px;
-  right: 64px;
-  writing-mode: vertical-rl;
-  font-size: 18px;
-  letter-spacing: 0.6em;
-  color: var(--ink-soft);
-}
 
 .hero-body { max-width: 620px; }
 
@@ -163,7 +154,7 @@ main { padding: 0 40px 96px; overflow-y: auto; }
   margin-bottom: 20px;
 }
 
-.lead { color: var(--ink-soft); max-width: 30em; margin-bottom: 28px; }
+.lead { color: var(--ink-soft); max-width: 30em; margin-bottom: 28px; text-wrap: balance; }   /* 讓瀏覽器把各行排成差不多長，避免最後一行只剩幾個字 */
 
 .btn {
   display: inline-block;
@@ -521,7 +512,6 @@ body > #tripla-searching-app { display: none !important; }
   .section-head h1 { font-size: 24px; }
   .hero { margin-top: 16px; padding: 28px 28px 0; min-height: 0; }
   .eyebrow { margin-bottom: 14px; }
-  .hero-vertical { display: none; }
   .hero-icons { gap: 10px; margin-top: 32px; }
   .hero-icons img { width: 36px; height: 36px; }
   .hero-icons .hero-icons-logo img { height: 22px; }
