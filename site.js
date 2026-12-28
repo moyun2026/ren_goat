@@ -168,3 +168,15 @@ if (floatToggle) {
   window.addEventListener('resize', queueReposition);
   window.addEventListener('load', queueReposition);
 }
+
+// tripla 訂房：它的日期／人數搜尋列預設會浮在頁面正中央蓋住內容。
+// 訂房頁有 #tripla-slot，搜尋列出現後搬進去；其他頁面沒有 slot，由 style.css 隱藏。
+const triplaSlot = document.getElementById('tripla-slot');
+if (triplaSlot) {
+  const adoptTriplaBar = () => {
+    const bar = document.querySelector('body > #tripla-searching-app');
+    if (bar) triplaSlot.appendChild(bar);
+  };
+  new MutationObserver(adoptTriplaBar).observe(document.body, { childList: true });
+  adoptTriplaBar();
+}

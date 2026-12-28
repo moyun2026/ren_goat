@@ -347,6 +347,52 @@ main:has(.fill) { padding-bottom: 32px; }
   background-repeat: no-repeat;
   padding-right: 36px;
 }
+/* ---------- tripla 訂房搜尋列 ----------
+   tripla 的 class 名稱後面帶一段雜湊（例如 search-widget-wrapper-872d0c），改版時可能會變，
+   所以一律用 [class*="…"] 比對前半段。對方樣式大量使用 !important，這裡也必須加才蓋得過。
+   訂房視窗本身是另一個網域的 iframe，樣式只能在 tripla 後台調整，這裡管不到。 */
+body > #tripla-searching-app { display: none !important; }
+.section.fill .booking-online { grid-template-rows: none; align-content: start; gap: 22px; }
+.booking-lead { color: var(--ink-soft); line-height: 1.9; }
+#tripla-slot:empty { display: none; }
+#tripla-slot:has(form) + .tripla-fallback { display: none; }
+#tripla-slot [class*="search-widget-wrapper"] { position: static !important; transform: none !important; }
+#tripla-slot [class*="search-widget-search-container"] {
+  display: grid !important; gap: 22px;   /* tripla 會在元素上直接寫 display:table，要 !important 才蓋得過 */
+  width: 100% !important; margin: 0 !important; padding: 0;
+  background: none; box-shadow: none; border-radius: 0;
+  font-family: inherit !important;
+}
+#tripla-slot [class*="search-widget-input-wrapper"] { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; width: auto; }
+#tripla-slot [class*="search-widget-two-picker-wrapper"],
+#tripla-slot [class*="input-container-input-container"] { display: block; margin: 0; padding: 0; width: auto; }
+#tripla-slot [class*="input-container-title"] {
+  margin-bottom: 6px;
+  color: var(--ink-soft); font-size: 14px; font-weight: 500; letter-spacing: 0.16em; line-height: 1.7;
+}
+#tripla-slot input[class*="search-widget-input"] {
+  width: 100% !important; height: 46px; padding: 0 36px 0 12px; line-height: 44px;
+  border: 1px solid var(--line) !important; border-radius: 0;
+  background: var(--panel-lift) !important;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%) !important;
+  background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50% !important;
+  background-size: 5px 5px !important;
+  background-repeat: no-repeat !important;
+  color: var(--ink) !important;
+  font-family: inherit !important; font-size: 16px !important;
+}
+#tripla-slot input[class*="search-widget-input"]:focus { outline: 1px solid var(--ink); }
+#tripla-slot [class*="search-widget-button-wrapper"] { display: block; }
+#tripla-slot [class*="button-btn"] {
+  width: auto; margin: 0; padding: 12px 40px;
+  border: 1px solid var(--ink) !important; border-radius: 0;
+  background: none !important; color: var(--ink) !important;
+  font: inherit; font-size: 16px; letter-spacing: 0.3em;
+  transition: background 0.2s, color 0.2s;
+}
+#tripla-slot [class*="button-btn"]:hover { opacity: 1; background: var(--ink) !important; color: var(--panel) !important; }
+#tripla-slot [class*="search-widget-day-use-wrapper"]:empty { display: none; }
+
 .booking textarea { resize: vertical; min-height: 110px; line-height: 1.7; }
 .booking .optional { letter-spacing: 0.04em; opacity: 0.7; }
 .booking label:has(.optional) { grid-template-columns: auto 1fr; }
@@ -510,6 +556,8 @@ main:has(.fill) { padding-bottom: 32px; }
   main:has(.room-tabs) .section-head { margin-bottom: 12px; }
   .photo { min-height: 240px; }
   .info, .booking { padding: 28px 24px; }
+  #tripla-slot [class*="search-widget-input-wrapper"] { grid-template-columns: 1fr; }
+  #tripla-slot [class*="button-btn"] { width: 100%; }
   /* 單欄排列時不撐滿畫面高度，避免欄位被拉長出現空白 */
   .section.fill { display: block; min-height: 0; }
   .section.fill .booking { grid-template-rows: none; }
